@@ -1,38 +1,24 @@
-/* 영상 네 개만 2×2로 화면에 꽉 채워 보여 주는 화면(films.html)이에요. 글자는 없어요. */
-html,
+/* 영상만 두 열로 늘어놓은 화면(films.html)이에요. 글자는 없어요. */
 body {
   margin: 0;
-  height: 100%;
   background: #000000;
 }
 
 .films {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 4px;
-  height: 100vh;
-  height: 100svh;
 }
 
 .films video {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 0;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
-/* 세로로 긴 휴대폰 화면에서는 한 줄씩 쌓아요. */
-@media (max-aspect-ratio: 1/1) {
+@media (max-width: 767px) {
   .films {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    height: auto;
-  }
-
-  .films video {
-    height: auto;
-    aspect-ratio: 16 / 9;
   }
 }
