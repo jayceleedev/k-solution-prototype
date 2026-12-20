@@ -1,0 +1,270 @@
+/*
+  회사 소개 화면(company.html)이에요. 머리말·바닥·글꼴은 gcs.css, 서브 화면 공통(검은 머리말, 한 칸 멈춤 끄기, 스펙 표)은 product.css를 써요.
+  구역마다 왼쪽에 제목, 오른쪽에 내용을 두는 두 칸 배치예요. 문구는 프로토타입 원문 그대로예요.
+*/
+.company {
+  padding: calc(var(--header-height) + var(--safe-top)) var(--gutter-right) 96px var(--gutter-left);
+}
+
+.co-section {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 48px;
+  padding-block: 96px;
+  border-bottom: 1px solid var(--line);
+}
+
+.co-section:last-child {
+  border-bottom: 0;
+}
+
+.co-head {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--header-height) + var(--safe-top) + 32px);
+}
+
+.co-kicker {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: var(--track);
+}
+
+.co-head h2 {
+  margin-top: 12px;
+  font-size: clamp(36px, 3.6vw, 60px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.co-sub {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.co-body {
+  min-width: 0;
+}
+
+.co-intro {
+  margin-bottom: 40px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.co-h3 {
+  margin: 56px 0 20px;
+  font-size: 15px;
+  letter-spacing: var(--track);
+}
+
+/* 인사말 */
+.co-letter p {
+  max-width: 760px;
+  margin-bottom: 18px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.co-letter .co-lead {
+  margin-bottom: 28px;
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.co-letter .co-sign {
+  margin-top: 36px;
+  color: var(--muted);
+}
+
+/* 연혁: 해마다 큰 연도, 그 오른쪽에 월과 내용 */
+.timeline,
+.tl-months,
+.tl-months ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-year {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.tl-y {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-months > li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 8px;
+  font-size: 17px;
+}
+
+.tl-m {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-months ul li + li {
+  margin-top: 6px;
+}
+
+/* 미션 및 비전 */
+.mv {
+  display: grid;
+  gap: 32px;
+  margin: 0;
+}
+
+.mv dt {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: var(--track);
+}
+
+.mv dd {
+  margin: 10px 0 0;
+  font-size: clamp(22px, 1.9vw, 30px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-grid > li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.card-grid strong {
+  font-size: 20px;
+}
+
+.card-no,
+.card-en {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: var(--track);
+}
+
+/* 조직도: 위에 대표와 부사장, 아래에 네 본부를 나란히 */
+.org-top {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.org-box {
+  display: grid;
+  gap: 4px;
+  min-width: 180px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  text-align: center;
+}
+
+.org-box.is-top {
+  border-color: var(--mark);
+  font-weight: 600;
+}
+
+.org-role {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: var(--track);
+}
+
+.org-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--mark);
+  list-style: none;
+}
+
+.org-col.is-lead .org-box {
+  border-color: var(--blue);
+}
+
+.org-col ul {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* 오시는 길: 스펙 표 모양을 그대로 써요. */
+.spec-table.loc {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.loc address {
+  font-style: normal;
+}
+
+@media (max-width: 1023px) {
+  .co-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 64px;
+  }
+
+  .co-head {
+    position: static;
+  }
+
+  .card-grid,
+  .org-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .tl-year {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .card-grid,
+  .org-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .co-letter p,
+  .co-intro {
+    font-size: 16px;
+  }
+}

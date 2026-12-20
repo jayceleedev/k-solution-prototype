@@ -1,0 +1,199 @@
+/*
+  제품 단품 화면(예시: cheonsin.html)이에요. 머리말·글꼴·패널 모양은 gcs.css를 그대로 쓰고, 여기서는 단품 배치만 정해요.
+  위에서부터 큰 제품 사진(오른쪽에 주요 스펙 세 개), 스펙시트 순서예요.
+*/
+
+/* 메인의 한 칸씩 멈추는 스크롤과 영상 위 검은 막은 이 화면에서 쓰지 않아요. */
+:root {
+  scroll-snap-type: none;
+}
+
+.product-page main::before {
+  display: none;
+}
+
+.product-page main {
+  padding-bottom: 0;
+}
+
+/* 단품 화면은 영상 배경이 없어서 머리말을 처음부터 검게 둬요. */
+.product-page .site-header {
+  background: var(--black);
+}
+
+.product-page .site-header::after {
+  opacity: 1;
+}
+
+.product {
+  padding: calc(var(--header-height) + var(--safe-top)) var(--gutter-right) 96px var(--gutter-left);
+}
+
+/* 첫 화면: 왼쪽 위에 이름, 화면 대부분을 제품 사진이 차지해요. */
+.product-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--header-height) - var(--safe-top));
+}
+
+.product-hero-copy {
+  position: absolute;
+  z-index: 1;
+  top: 48px;
+  left: 0;
+}
+
+.product-kicker {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: var(--track);
+}
+
+.product-hero-copy h1 {
+  margin-top: 12px;
+  font-size: clamp(48px, 6vw, 104px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.product-subtitle {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.product-hero-photo {
+  margin: 0;
+}
+
+.product-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--header-height) - 48px);
+  object-fit: contain;
+}
+
+/* 사진 위 오른쪽에 주요 스펙 세 개를 세로로 두고, 화면이 열릴 때 오른쪽에서 하나씩 밀려 들어와요. */
+.hero-specs {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 0;
+  display: grid;
+  gap: 28px;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+.hero-specs > div {
+  min-width: 220px;
+  padding-left: 16px;
+  border-left: 1px solid var(--mark);
+  animation: spec-in 700ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.hero-specs > div:nth-child(2) { animation-delay: 150ms; }
+.hero-specs > div:nth-child(3) { animation-delay: 300ms; }
+
+.hero-specs dt {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: var(--track);
+}
+
+.hero-specs dd {
+  margin: 6px 0 0;
+  font-size: clamp(24px, 2.2vw, 36px);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes spec-in {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-specs > div {
+    animation: none;
+  }
+}
+
+/* 스펙시트: 항목 이름은 왼쪽, 값은 오른쪽에 한 줄씩 놓고 줄 사이에 선을 그어요. */
+/* 스펙시트는 가로 전체를 채우고, 항목을 두 열로 나눠 놓아요(줄마다 왼쪽 → 오른쪽 순서로 채워요). */
+.product-specs {
+  margin-top: 72px;
+}
+
+.spec-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+  margin: 0;
+}
+
+.spec-table > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.spec-table dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.spec-table dd {
+  margin: 0;
+  font-size: 17px;
+}
+
+@media (max-width: 767px) {
+  .product-hero {
+    align-content: start;
+    min-height: auto;
+    padding-top: 32px;
+  }
+
+  .product-hero-copy {
+    position: static;
+    margin-bottom: 24px;
+  }
+
+  .product-hero-photo { order: 2; }
+
+  .hero-specs {
+    order: 3;
+    position: static;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+    transform: none;
+  }
+
+  .hero-specs > div {
+    min-width: 0;
+    padding-left: 10px;
+  }
+
+  .hero-specs dd {
+    font-size: 18px;
+  }
+
+  .spec-table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spec-table > div {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
