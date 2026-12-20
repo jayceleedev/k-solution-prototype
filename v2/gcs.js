@@ -190,6 +190,7 @@ for (const [slot, clip] of clips.entries()) {
     // 다음 영상이 실제로 재생될 때 화면을 바꿔 영상 사이에 빈 화면이 보이지 않게 해요.
     for (const item of clips) {
       item.classList.toggle('is-playing', item === clip);
+      if (item !== clip) item.pause();
     }
     activeSlot = slot;
     clipIndex = Number.parseInt(clip.dataset.entry, 10);
@@ -201,15 +202,21 @@ for (const [slot, clip] of clips.entries()) {
     if (reducedMotion.matches || slot !== activeSlot) return;
     const spare = clips[1 - slot];
     const next = (clipIndex + 1) % clipEntries.length;
-    const ready = (clipEntries.length > 1 || clipIndex < 0) && spare.dataset.entry === entryToken(next) && spare.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA && !spare.seeking;
+    if (clipEntries.length < 2 && clipIndex >= 0) {
+      clip.currentTime = 0;
+      playClip(clip);
+      return;
+    }
 
-    // 다음 영상이 준비됐으면 넘기고, 아직이면 지금 영상을 한 번 더 틀고 그다음 끝에서 다시 봐요.
-    if (ready) {
-      playClip(spare);
-    } else {
+    // 다음 영상은 준비가 덜 됐어도 바로 재생을 걸어요. 휴대폰 Safari처럼 재생을 걸기 전에는 미리 받지 않는 브라우저가 있어서,
+    // 준비될 때까지 기다리기만 하면 첫 영상만 계속 돌아요. 준비가 덜 됐으면 지금 영상을 한 번 더 틀어 두고,
+    // 다음 영상이 실제로 재생되기 시작하면('playing') 그때 화면을 바꿔요.
+    if (spare.dataset.entry !== entryToken(next)) loadInto(spare, next);
+    if (spare.readyState < HTMLMediaElement.HAVE_FUTURE_DATA || spare.seeking) {
       clip.currentTime = 0;
       playClip(clip);
     }
+    playClip(spare);
   });
 }
 
