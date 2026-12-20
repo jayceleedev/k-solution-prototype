@@ -1,59 +1,38 @@
-/* 자체 제작 영상 모음 화면(films.html)이에요. 서브 화면 공통은 product.css를 쓰고, 여기서는 영상 격자만 정해요. */
+/* 영상 네 개만 2×2로 화면에 꽉 채워 보여 주는 화면(films.html)이에요. 글자는 없어요. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #000000;
+}
+
 .films {
-  padding: calc(var(--header-height) + var(--safe-top) + 48px) var(--gutter-right) 96px var(--gutter-left);
-}
-
-.films-head h1 {
-  margin-top: 12px;
-  font-size: clamp(36px, 4vw, 64px);
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-.film-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 24px;
-  margin-top: 48px;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  height: 100vh;
+  height: 100svh;
 }
 
-.film {
-  margin: 0;
-}
-
-.film video {
+.films video {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
+  min-height: 0;
   object-fit: cover;
-  background: var(--night);
 }
 
-.film figcaption {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 12px;
-  row-gap: 4px;
-  margin-top: 12px;
-  font-size: 16px;
-}
-
-.film figcaption span:last-child {
-  grid-column: 2;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.film-no {
-  color: var(--muted);
-  font-size: 13px;
-  letter-spacing: var(--track);
-  line-height: 1.7;
-}
-
-@media (max-width: 767px) {
-  .film-grid {
+/* 세로로 긴 휴대폰 화면에서는 한 줄씩 쌓아요. */
+@media (max-aspect-ratio: 1/1) {
+  .films {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    grid-template-rows: none;
+    height: auto;
+  }
+
+  .films video {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 }
